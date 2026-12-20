@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DemoS — AI Tool for Demo Videos</title>
+  <style>
+    :root {
+      --ral-5013: #15284B;
+      --indigo-dye: #1E4F70;
+      --indigo-bright: #3B82A6;
+      --surface: rgba(30, 79, 112, 0.45);
+      --border: rgba(148, 197, 224, 0.25);
+      --text-main: #F8FAFC;
+      --text-muted: #CBD5E1;
+      --accent: #7DD3FC;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 18px;
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--ral-5013) 0%, #0b162a 100%);
+      color: var(--text-main);
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(59, 130, 166, 0.3);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+      letter-spacing: 0.2px;
+      color: var(--text-main);
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      line-height: 1.45;
+    }
+
+    .card {
+      background: rgba(21, 40, 75, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    input[type="file"],
+    textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(11, 22, 42, 0.85);
+      color: var(--text-main);
+      padding: 11px 12px;
+      font-size: 0.92rem;
+    }
+
+    textarea {
+      min-height: 105px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    button {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--indigo-bright);
+      color: var(--text-main);
+    }
+
+    .btn-secondary {
+      background: var(--indigo-dye);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .stage-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .media-frame {
+      background: rgba(11, 22, 42, 0.9);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      min-height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .media-frame img,
+    .media-frame video {
+      width: 100%;
+      max-height: 340px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .placeholder-text {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .sync-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--indigo-dye);
+      border: 1px solid var(--border);
+    }
+
+    .timestamp {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .narration {
+      font-size: 0.96rem;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="badge">DemoS • Frame-by-Second Voiceover</span>
+    <h1>DemoS — AI Demo &amp; Voice Sync</h1>
+    <p class="subtitle">
+      Upload a UI screenshot or demo video. DemoS inspects frames by second, adds voice narration, and speaks matching text at the right moment.
+    </p>
+
+    <div class="card">
+      <label for="mediaUpload">1. Upload UI Image or Demo Video</label>
+      <input id="mediaUpload" type="file" accept="image/*,video/*" />
+    </div>
+
+    <div class="card">
+      <label for="scriptBox">2. Second-by-Second Script (format: seconds: text)</label>
+      <textarea id="scriptBox">0s: Welcome to DemoS. Upload your UI image or demo video to get started.
+3s: DemoS scans frames second by second to match each moment with its script.
+6s: Voice narration is added and spoken automatically at the exact second.</textarea>
+    </div>
+
+    <div class="actions">
+      <button id="startBtn" class="btn-primary" type="button">Generate &amp; Play Voice</button>
+      <button id="resetBtn" class="btn-secondary" type="button">Stop</button>
+    </div>
+
+    <div class="card" style="margin-top: 14px; margin-bottom: 0;">
+      <div class="stage-title">3. Frame Preview &amp; Timed Voice Output</div>
+      <div id="mediaPreview" class="media-frame">
+        <span class="placeholder-text">No UI screenshot or video selected yet. Ready to preview your timed voiceover script.</span>
+      </div>
+
+      <div class="sync-box">
+        <div id="timeLabel" class="timestamp">Status • Ready</div>
+        <div id="spokenText" class="narration">Press "Generate &amp; Play Voice" to test frame-by-second narration.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const mediaUpload = document.getElementById("mediaUpload");
+    const mediaPreview = document.getElementById("mediaPreview");
+    const scriptBox = document.getElementById("scriptBox");
+    const startBtn = document.getElementById("startBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const timeLabel = document.getElementById("timeLabel");
+    const spokenText = document.getElementById("spokenText");
+
+    let scheduledTimers = [];
+
+    mediaUpload.addEventListener("change", () => {
+      const file = mediaUpload.files && mediaUpload.files[0];
+      if (!file) return;
+      const objectUrl = URL.createObjectURL(file);
+
+      if (file.type.startsWith("video/")) {
+        mediaPreview.innerHTML = `<video id="demoVideo" src="${objectUrl}" controls playsinline></video>`;
+      } else {
+        mediaPreview.innerHTML = `<img id="demoImage" src="${objectUrl}" alt="Uploaded UI preview" />`;
+      }
+    });
+
+    function parseScript(rawText) {
+      return rawText
+        .split("\n")
+        .map((line) => {
+          const match = line.trim().match(/^(\d+)\s*s?\s*:\s*(.+)$/i);
+          if (!match) return null;
+          return {
+            second: Number(match[1]),
+            text: match[2].trim()
+          };
+        })
+        .filter(Boolean);
+    }
+
+    function speakLine(text) {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "en-US";
+        window.speechSynthesis.speak(utterance);
+      }
+    }
+
+    function stopPlayback() {
+      scheduledTimers.forEach((id) => clearTimeout(id));
+      scheduledTimers = [];
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      const vid = document.getElementById("demoVideo");
+      if (vid) vid.pause();
+    }
+
+    startBtn.addEventListener("click", () => {
+      stopPlayback();
+      const cues = parseScript(scriptBox.value);
+      const vid = document.getElementById("demoVideo");
+
+      if (vid) {
+        vid.currentTime = 0;
+        vid.play().catch(() => {});
+      }
+
+      if (cues.length === 0) {
+        timeLabel.textContent = "Format Notice";
+        spokenText.textContent = "Please enter lines like '2s: Explain this screen step.'";
+        return;
+      }
+
+      timeLabel.textContent = "Timeline Active";
+      spokenText.textContent = "Inspecting frames and syncing voice cues...";
+
+      cues.forEach((cue) => {
+        const timerId = setTimeout(() => {
+          timeLabel.textContent = `Frame Cue • ${cue.second}s`;
+          spokenText.textContent = cue.text;
+          speakLine(cue.text);
+        }, cue.second * 1000);
+
+        scheduledTimers.push(timerId);
+      });
+    });
+
+    resetBtn.addEventListener("click", () => {
+      stopPlayback();
+      timeLabel.textContent = "Status • Stopped";
+      spokenText.textContent = "Playback stopped.";
+    });
+  </script>
+</body>
+</html>
