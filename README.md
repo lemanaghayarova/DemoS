@@ -9,4 +9,3 @@ DemoS is a hackathon project built to help turn UI screenshots or demo videos in
 
 ## Colab Prototype Notes
 The Python/Colab code included here is an experimental prototype created during the hackathon sprint. Some parts of the audio/frame pipeline remained incomplete or didn't work reliably under time constraints, so it is shared here as raw work-in-progress code alongside the web interface.
-# DemoS
